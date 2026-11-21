@@ -205,7 +205,7 @@ class GitLab_API extends API implements API_Interface {
 	 * @return void
 	 */
 	private function clear_release_asset_cache( array $columns ) {
-		$slug = $this->type->slug;
+		$slug = $this->type->slug ?? '';
 
 		if ( ! class_exists( '\Fragen\Git_Updater\DB\Repo_Cache_Table' ) ) {
 			foreach ( $columns as $column ) {
@@ -292,7 +292,7 @@ class GitLab_API extends API implements API_Interface {
 		 * branch switch, REST update, branch listings) resolve the correct
 		 * endpoint even when $this->type has not been hydrated by a fetch.
 		 */
-		$cache      = $this->get_repo_cache( $this->type->slug, false, [ 'tags', 'newest_tag' ] ) ?: [];
+		$cache      = $this->get_repo_cache( $this->type->slug ?? '', false, [ 'tags', 'newest_tag' ] ) ?: [];
 		$tags       = $this->type->tags ?? [];
 		$newest_tag = $this->type->newest_tag ?? '0.0.0';
 		if ( is_array( $cache['tags'] ?? null ) && ! empty( $cache['tags'] ) ) {
@@ -775,7 +775,7 @@ class GitLab_API extends API implements API_Interface {
 		 * Add/Save access token if present.
 		 */
 		if ( ! empty( $install['gitlab_access_token'] ) ) {
-			$install['options'][ $install['repo'] ] = $install['gitlab_access_token'];
+			$install['options'][ (string) $install['repo'] ] = $install['gitlab_access_token'];
 		}
 
 		return $install;

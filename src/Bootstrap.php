@@ -90,7 +90,8 @@ class Bootstrap {
 	 * @return string
 	 */
 	public function parse_headers( $header, $git ) {
-		if ( 'GitLab' === $git && false === strpos( $header['host'], 'gitlab.com' ) ) {
+		$host = (string) ( $header['host'] ?? '' );
+		if ( 'GitLab' === $git && false === strpos( $host, 'gitlab.com' ) ) {
 			$header['enterprise_uri']  = $header['base_uri'];
 			$header['enterprise_api']  = trim( $header['enterprise_uri'], '/' );
 			$header['enterprise_api'] .= '/api/v4';
