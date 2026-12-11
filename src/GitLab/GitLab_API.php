@@ -440,8 +440,13 @@ class GitLab_API extends API implements API_Interface {
 		array_filter(
 			$response,
 			function ( $e ) use ( &$arr ) {
-				$arr['private']      = isset( $e->visibility ) && 'private' === $e->visibility ? true : false;
-				$arr['private']      = isset( $e->public ) ? ! $e->public : $arr['private'];
+				if ( isset( $e->visibility ) ) {
+					$arr['private'] = 'private' === $e->visibility;
+				} elseif ( isset( $e->public ) ) {
+					$arr['private'] = ! $e->public;
+				} else {
+					$arr['private'] = null;
+				}
 				$arr['last_updated'] = $e->last_activity_at ?? '';
 				$arr['added']        = $e->created_at ?? '';
 				$arr['watchers']     = 0;
