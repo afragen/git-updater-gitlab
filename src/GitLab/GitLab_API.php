@@ -205,7 +205,7 @@ class GitLab_API extends API implements API_Interface {
 	 * @return void
 	 */
 	private function clear_release_asset_cache( array $columns ) {
-		$slug = $this->type->slug;
+		$slug = $this->type->slug ?? '';
 
 		if ( ! class_exists( '\Fragen\Git_Updater\DB\Repo_Cache_Table' ) ) {
 			foreach ( $columns as $column ) {
@@ -292,7 +292,7 @@ class GitLab_API extends API implements API_Interface {
 		 * branch switch, REST update, branch listings) resolve the correct
 		 * endpoint even when $this->type has not been hydrated by a fetch.
 		 */
-		$cache      = $this->get_repo_cache( $this->type->slug, false, [ 'tags', 'newest_tag' ] ) ?: [];
+		$cache      = $this->get_repo_cache( $this->type->slug ?? '', false, [ 'tags', 'newest_tag' ] ) ?: [];
 		$tags       = $this->type->tags ?? [];
 		$newest_tag = $this->type->newest_tag ?? '0.0.0';
 		if ( is_array( $cache['tags'] ?? null ) && ! empty( $cache['tags'] ) ) {
@@ -440,8 +440,13 @@ class GitLab_API extends API implements API_Interface {
 		array_filter(
 			$response,
 			function ( $e ) use ( &$arr ) {
-				$arr['private']      = isset( $e->visibility ) && 'private' === $e->visibility ? true : false;
-				$arr['private']      = isset( $e->public ) ? ! $e->public : $arr['private'];
+				if ( isset( $e->visibility ) ) {
+					$arr['private'] = 'private' === $e->visibility;
+				} elseif ( isset( $e->public ) ) {
+					$arr['private'] = ! $e->public;
+				} else {
+					$arr['private'] = null;
+				}
 				$arr['last_updated'] = $e->last_activity_at ?? '';
 				$arr['added']        = $e->created_at ?? '';
 				$arr['watchers']     = 0;
@@ -775,7 +780,7 @@ class GitLab_API extends API implements API_Interface {
 		 * Add/Save access token if present.
 		 */
 		if ( ! empty( $install['gitlab_access_token'] ) ) {
-			$install['options'][ $install['repo'] ] = $install['gitlab_access_token'];
+			$install['options'][ (string) $install['repo'] ] = $install['gitlab_access_token'];
 		}
 
 		return $install;
