@@ -2,81 +2,81 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Git Updater - GitLab 2.10.0\n"
-"Report-Msgid-Bugs-To: https://github.com/afragen/git-updater-gitlab/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T21:02:00+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-12T18:13:07+00:00\n"
+"Project-Id-Version: Git Updater - GitLab 2.10.1\n"
+"Report-Msgid-Bugs-To: https://github.com/afragen/git-updater-gitlab/issues\n"
 "X-Domain: git-updater-gitlab\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: git-updater-gitlab.php
+#: git-updater-gitlab.php:13
 msgid "Git Updater - GitLab"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: git-updater-gitlab.php
+#: git-updater-gitlab.php:14
 msgid "https://github.com/afragen/git-updater-gitlab"
 msgstr ""
 
 #. Description of the plugin
-#: git-updater-gitlab.php
+#: git-updater-gitlab.php:15
 msgid "Add GitLab hosted repositories to the Git Updater plugin."
 msgstr ""
 
 #. Author of the plugin
-#: git-updater-gitlab.php
+#: git-updater-gitlab.php:17
 msgid "Andy Fragen"
 msgstr ""
 
 #. translators: %s: hostname of the install source.
-#: src/Bootstrap.php:362
+#: src/Bootstrap.php:363
 #, php-format
 msgid "The install source %s is not an allowed host."
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:604
+#: src/GitLab/GitLab_API.php:609
 msgid "GitLab Token"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:613
+#: src/GitLab/GitLab_API.php:618
 msgid "GitLab Private Settings"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:648
+#: src/GitLab/GitLab_API.php:653
 msgid "GitLab OAuth"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:657
+#: src/GitLab/GitLab_API.php:662
 msgid "Remove Token"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:667
-#: src/GitLab/GitLab_API.php:728
+#: src/GitLab/GitLab_API.php:672
+#: src/GitLab/GitLab_API.php:733
 msgid "GitLab Access Token"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:698
+#: src/GitLab/GitLab_API.php:703
 msgid "GitLab"
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:707
+#: src/GitLab/GitLab_API.php:712
 msgid "Enter your repository specific GitLab Access Token."
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:714
+#: src/GitLab/GitLab_API.php:719
 msgid "Click the \"Connect GitLab\" button for an OAuth connection or enter your GitLab Access Token."
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:715
+#: src/GitLab/GitLab_API.php:720
 msgid "Access tokens are stored in this site's options table. Database backups contain them in cleartext — handle backup files accordingly."
 msgstr ""
 
-#: src/GitLab/GitLab_API.php:744
+#: src/GitLab/GitLab_API.php:749
 msgid "Enter GitLab Access Token for private GitLab repositories."
 msgstr ""
